@@ -1,0 +1,11 @@
+# IP-Доктор
+
+> Проверка IP, утечки WebRTC и параметров браузера.
+
+## Инструмент
+- [IP-Доктор](https://staxbern.github.io/ip-doctor/)
+
+## Гайды
+- [Утечка IP через WebRTC: как проверить и закрыть](https://staxbern.github.io/ip-doctor/kak-proverit-utechku-ip-cherez-webrtc.html): Что такое WebRTC, почему он может раскрыть реальный IP при включённом VPN, как проверить утечку с помощью IP-Доктора и какие настройки защищают соединение.
+- [Что знает о тебе браузер: проверка анонимности](https://staxbern.github.io/ip-doctor/chto-znayet-o-tebe-brauzer.html): Какие данные браузер передаёт сайтам: IP, язык, часовой пояс, экран, платформа, User-Agent и почему это важно для анонимности в сети.
+- [Как проверить, что VPN работает](https://staxbern.github.io/ip-doctor/kak-proverit-chto-vpn-rabotaet.html): Как убедиться, что VPN действительно скрывает IP и защищает трафик: проверка IP, WebRTC, DNS, геолокации и поведения сайтов. Пошаговые тесты с IP-Доктором.

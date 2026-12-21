@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP-Доктор: проверить IP, утечку WebRTC и анонимность онлайн</title>
+<meta name="description" content="Бесплатная проверка IP и утечек: покажет ваш IP, провайдера, город, утечку через WebRTC, язык, часовой пояс и параметры браузера. Работает онлайн, без регистрации.">
+<meta name="keywords" content="проверить ip, утечка ip, webrtc тест, проверка утечки webRTC, какой у меня ip, узнать ip адрес, проверка анонимности">
+<meta property="og:title" content="IP-Доктор: проверка IP, утечки WebRTC и анонимности">
+<meta property="og:description" content="Узнайте за 5 секунд, что о вас знает интернет, и есть ли утечка реального IP.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23140f24'/%3E%3Cpath d='M32 10c8 6 14 8 14 8v16c0 10-6 16-14 20-8-4-14-10-14-20V18s6-2 14-8Z' fill='none' stroke='%23a78bfa' stroke-width='5' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0a0814;--bg2:#110d20;--panel:#17112b;--panel2:#1f1738;--line:rgba(196,181,253,.16);--ink:#f5f3ff;--muted:#a5a0bd;--dim:#777192;--acc:#a78bfa;--ok:#34d399;--bad:#fb7185;--warn:#fbbf24;--radius:18px;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}::selection{background:var(--acc);color:#180a40}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:40;background:rgba(10,8,20,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.top-in{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em}.logo-mark{width:34px;height:34px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);display:grid;place-items:center}.logo-mark svg{width:24px;height:24px}.logo em{font-style:normal;color:var(--acc)}
+nav.main{margin-left:auto;display:flex;gap:22px;font-size:14.5px;color:var(--muted);font-weight:600}nav.main a:hover{color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:12px;font-weight:700;font-size:15px;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .2s}.btn:hover{transform:translateY(-1px)}.btn-acc{background:var(--acc);color:#180a40}.btn-acc:hover{background:#c4b5fd}.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn-ghost:hover{border-color:var(--acc);color:var(--acc)}.btn-sm{padding:9px 14px;font-size:13.5px;border-radius:10px}
+.hero{padding:52px 0 22px;display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+.kicker{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--acc);margin-bottom:14px;font-weight:700}
+h1{font-size:clamp(2rem,4.4vw,3.5rem);line-height:1.06;letter-spacing:-.035em;margin:0 0 18px;font-weight:800;text-wrap:balance}h1 em{font-style:normal;color:var(--acc)}
+.lead{color:#d6d0ea;font-size:clamp(1rem,1.4vw,1.16rem);max-width:600px;margin:0 0 24px}
+.how{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:20px 22px}.how h2{font-size:1.15rem;margin:0 0 10px}.how ul{margin:0;padding-left:20px;color:#d6d0ea;font-size:14.5px;line-height:1.8}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start;padding-top:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}.card h2{font-size:1.15rem;margin:0 0 4px}.card .sub{color:var(--muted);font-size:13.5px;margin:0 0 16px}
+.ipbig{font-family:var(--mono);font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;letter-spacing:-.02em;color:#fff;word-break:break-all;margin:2px 0 10px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:7px 14px;font-size:14.5px}.kv dt{color:var(--muted)}.kv dd{margin:0;color:#f1edff;word-break:break-word}
+.badge{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:13px;padding:6px 10px;border-radius:9px;margin-top:6px}.b-ok{background:rgba(52,211,153,.12);color:var(--ok)}.b-bad{background:rgba(251,113,133,.12);color:var(--bad)}.b-wait{background:rgba(148,163,184,.12);color:var(--muted)}.b-warn{background:rgba(251,191,36,.12);color:var(--warn)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.leak{margin-top:14px;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);font-size:14px;color:#d6d0ea}.leak.ok{border-color:rgba(52,211,153,.4);color:#a7f3d0}.leak.bad{border-color:rgba(251,113,133,.5);color:#fecdd3}
+.cands{margin-top:10px;font-family:var(--mono);font-size:12px;color:var(--muted);white-space:pre-wrap;word-break:break-word}
+.ad{border-radius:20px;border:1px solid rgba(167,139,250,.3);background:radial-gradient(500px 220px at 100% 0%,rgba(167,139,250,.2),transparent 70%),linear-gradient(150deg,#17112b,#0e0a1c);padding:22px 24px;margin:24px 0}.ad .lbl{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:700;margin-bottom:8px}.ad h3{margin:0 0 8px;font-size:clamp(1.2rem,2.1vw,1.5rem);letter-spacing:-.02em}.ad h3 em{font-style:normal;color:var(--acc)}.ad p{margin:0 0 14px;color:#d6d0ea;font-size:14.5px;max-width:660px}.ad .acts{display:flex;flex-wrap:wrap;gap:10px}
+.section{padding:42px 0 8px}.section h2{font-size:clamp(1.5rem,2.8vw,2.2rem);letter-spacing:-.03em;margin:0 0 10px}.section .sub{color:var(--muted);max-width:720px;margin:0 0 22px}
+.guides-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.guide-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px;transition:border-color .2s,transform .15s}.guide-card:hover{border-color:rgba(167,139,250,.5);transform:translateY(-2px)}.guide-card b{font-size:14.5px;line-height:1.3}.guide-card span{color:var(--muted);font-size:12.5px;line-height:1.45}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 18px;margin-bottom:10px}details[open]{border-color:rgba(167,139,250,.35)}summary{cursor:pointer;list-style:none;padding:16px 28px 16px 0;font-weight:700;position:relative;font-size:15.5px}summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);color:var(--acc);font-size:22px}details[open] summary::after{transform:translateY(-50%) rotate(45deg)}details .a{color:var(--muted);font-size:14.5px;padding-bottom:16px;max-width:780px}
+.ad-sticky{position:sticky;bottom:0;z-index:30;background:rgba(10,8,20,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);margin-top:38px}.ad-sticky .in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;font-size:13.5px;color:#d6d0ea}.ad-sticky b{color:#fff}.ad-sticky .btn{margin-left:auto;white-space:nowrap}.ad-sticky .x{background:none;border:0;color:var(--dim);font-size:18px;padding:2px 6px}
+footer{margin-top:44px;border-top:1px solid var(--line);padding:26px 0 34px;color:var(--dim);font-size:13px}footer .in{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}footer a{color:var(--muted)}footer a:hover{color:var(--acc)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media(max-width:960px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.how{display:none}}
+@media(max-width:700px){nav.main{display:none}.top .btn{margin-left:auto}.guides-grid{grid-template-columns:1fr}.kv{grid-template-columns:115px 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="#top"><span class="logo-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 10c8 6 14 8 14 8v16c0 10-6 16-14 20-8-4-14-10-14-20V18s6-2 14-8Z" fill="none" stroke="#a78bfa" stroke-width="5" stroke-linejoin="round"/></svg></span><span>IP<em>-Доктор</em></span></a>
+  <nav class="main"><a href="#check">Проверка</a><a href="#guides">Гайды</a><a href="#faq">Вопросы</a></nav>
+  <a class="btn btn-acc btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener sponsored">Trust VPN, 3 дня бесплатно</a>
+</div></header>
+<main id="top">
+  <section class="wrap hero">
+    <div>
+      <p class="kicker">Бесплатно, без регистрации, результат за 5 секунд</p>
+      <h1>Что о вас знает интернет? <em>Проверьте IP и утечки</em></h1>
+      <p class="lead">IP-Доктор покажет ваш публичный IP и провайдера, проверит утечку через WebRTC, а также соберёт данные, которые браузер сообщает о вас сайтам.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-acc" href="#check">Проверить сейчас</a><a class="btn btn-ghost" href="#guides">Как защитить соединение</a></div>
+    </div>
+    <aside class="how"><h2>Что проверяет IP-Доктор</h2><ul>
+      <li>публичный IP и примерную геолокацию</li>
+      <li>провайдера и автономную систему</li>
+      <li>WebRTC: не утекает ли реальный IP мимо VPN</li>
+      <li>язык, часовой пояс, экран и параметры браузера</li>
+      <li>итоговый отчёт можно скопировать одной кнопкой</li>
+    </ul></aside>
+  </section>
+
+  <section id="check" class="wrap grid">
+    <div class="card">
+      <h2>Ваш IP</h2>
+      <p class="sub">Данные запрашиваются с публичного сервиса geojs.io прямо из браузера.</p>
+      <div class="ipbig" id="ipValue">загрузка…</div>
+      <dl class="kv">
+        <dt>Страна</dt><dd id="vCountry">…</dd>
+        <dt>Город</dt><dd id="vCity">…</dd>
+        <dt>Провайдер</dt><dd id="vIsp">…</dd>
+        <dt>Автономная система</dt><dd id="vAsn">…</dd>
+      </dl>
+      <div id="ipStatus" class="badge b-wait">Проверяем…</div>
+      <div class="actions"><button type="button" class="btn btn-ghost btn-sm" id="recheck">Проверить ещё раз</button><button type="button" class="btn btn-acc btn-sm" id="copyReport" style="display:none">Скопировать отчёт</button></div>
+    </div>
+    <div class="card">
+      <h2>WebRTC и браузер</h2>
+      <p class="sub">WebRTC может сообщать сайтам локальный и публичный IP даже при включённом VPN.</p>
+      <div id="rtcStatus" class="badge b-wait">Проверяем WebRTC…</div>
+      <div class="cands" id="rtcCands"></div>
+      <dl class="kv" style="margin-top:14px">
+        <dt>Часовой пояс</dt><dd id="vTz">…</dd>
+        <dt>Языки</dt><dd id="vLang">…</dd>
+        <dt>Экран</dt><dd id="vScreen">…</dd>
+        <dt>Платформа</dt><dd id="vPlatform">…</dd>
+        <dt>CPU / память</dt><dd id="vHw">…</dd>
+      </dl>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div id="leakBox" class="leak" style="display:none"></div>
+    <aside class="ad"><div class="lbl">Реклама</div><h3>IP совпадает с домашним? <em>Trust VPN</em> скроет его за минуту</h3><p>VLESS Reality и Hysteria2, 40+ серверов в 9 странах, подключение через Telegram-бота. 3 дня бесплатно.</p><div class="acts"><a class="btn btn-acc" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener sponsored">Попробовать бесплатно</a><a class="btn btn-ghost" href="https://staxbern.github.io/reality-master/">Сделать свой VPN на VPS</a></div></aside>
+  </div>
+
+  <section id="guides" class="wrap section">
+    <h2>Гайды по анонимности и проверке VPN</h2>
+    <p class="sub">Как проверить утечки, что браузер рассказывает о вас и как убедиться, что VPN работает.</p>
+    <div class="guides-grid">
+<!--GUIDES_GRID-->
+    </div>
+    <p style="margin-top:20px"><a class="btn btn-ghost btn-sm" href="guides.html">Все руководства</a></p>
+  </section>
+
+  <section id="faq" class="wrap section">
+    <h2>Частые вопросы</h2>
+    <div style="max-width:860px">
+      <details open><summary>IP-Доктор хранит мои данные?</summary><div class="a">Нет. Страница статическая, скрипт обращается к публичному сервису geojs.io и проводит WebRTC-тест прямо в браузере. Отчёт никуда не сохраняется, если вы не скопируете его сами.</div></details>
+      <details><summary>Что такое утечка через WebRTC?</summary><div class="a">Технология WebRTC может определять сетевые адреса устройства для прямого соединения. Если VPN не перехватывает этот трафик, сайт может увидеть ваш реальный IP или локальный адрес. Тест показывает найденные кандидаты и сравнивает публичный адрес с IP из HTTP-запроса.</div></details>
+      <details><summary>Локальный IP вида 192.168.x.x или адрес .local это утечка?</summary><div class="a">Локальный адрес в частном диапазоне (192.168.x.x, 10.x.x.x) или обфусцированный адрес .local не раскрывает ваш публичный IP. Тревожный признак: если в кандидатах WebRTC виден публичный IP, отличный от IP, который показал сайт.</div></details>
+      <details><summary>Почему IP изменился после включения VPN, а WebRTC всё равно показывает другой адрес?</summary><div class="a">Значит, VPN перехватывает не весь трафик. Проверьте настройки клиента, включите TUN-режим или смените VPN-приложение. Подробности в статье про проверку VPN.</div></details>
+    </div>
+  </section>
+
+  <div class="ad-sticky" id="stickyAd"><div class="in"><span><b>Хотите скрыть IP?</b> Trust VPN: 3 дня бесплатно, VLESS Reality и Hysteria2.</span><a class="btn btn-acc btn-sm" href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener sponsored">Открыть бота</a><button class="x" type="button" aria-label="Закрыть" id="closeSticky">×</button></div></div>
+  <footer><div class="wrap in">
+    <span>© 2026 IP-Доктор: проверка IP, WebRTC и анонимности.</span>
+    <span><a href="https://staxbern.github.io/wg-master/">WG-Мастер</a> · <a href="https://staxbern.github.io/reality-master/">Reality-Мастер</a> · <a href="https://staxbern.github.io/hysteria2-master/">Hysteria2-Мастер</a> · <a href="https://staxbern.github.io/dpi-test/">DPI-Тест</a> · <a href="https://mt-proxy.world/" target="_blank" rel="noopener">MTProto-прокси</a> · <a href="https://t.me/trust_vpn_robot?start=seo" target="_blank" rel="noopener sponsored">Trust VPN</a></span>
+  </div></footer>
+</main>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+$('closeSticky').addEventListener('click',function(){$('stickyAd').style.display='none'});
+function esc(s){return String(s).replace(/[&<>"]/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m];});}
+var state={ip:null,geo:null,rtc:[],rtcDone:false,geoDone:false};
+function browserInfo(){
+ var n=navigator, tz=''; try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'';}catch(e){}
+ var lang=(n.languages&&n.languages.length?n.languages.join(', '):n.language)||'';
+ var plat=(n.userAgentData&&n.userAgentData.platform)||n.platform||'';
+ var ua=n.userAgent||'';
+ var hw=(n.hardwareConcurrency||'?')+' ядер'+(n.deviceMemory?' / ~'+(n.deviceMemory)+' ГБ':'');
+ $('vTz').textContent=tz||'неизвестно'; $('vLang').textContent=lang||'неизвестно';
+ $('vScreen').textContent=(screen.width+'×'+screen.height)+' ('+(window.devicePixelRatio||1)+'x)';
+ $('vPlatform').textContent=plat||'неизвестно'; $('vHw').textContent=hw;
+ return {tz:tz,lang:lang,screen:screen.width+'x'+screen.height,platform:plat,ua:ua,hw:hw};
+}
+var binfo=browserInfo();
+function setIp(ip){ state.ip=ip; $('ipValue').textContent=ip; }
+function finishIp(){
+ if(!state.geoDone)return;
+ var geo=state.geo||{};
+ $('vCountry').textContent=(geo.country||'нет данных')+(geo.country_code?' ('+geo.country_code+')':'');
+ $('vCity').textContent=[geo.city,geo.region].filter(Boolean).join(', ')||'нет данных';
+ $('vIsp').textContent=geo.organization_name||geo.organization||geo.isp||geo.asn_organization||'нет данных';
+ $('vAsn').textContent=geo.asn?('AS'+geo.asn+(geo.asn_organization?' · '+geo.asn_organization:'')):'нет данных';
+ var st=$('ipStatus'); st.className='badge '+(geo.country_code?'b-ok':'b-warn'); st.textContent=geo.country_code?'IP определён':'IP определён, геоданные недоступны';
+ $('copyReport').style.display='inline-flex';
+ checkLeak();
+}
+function geoFetch(){
+ $('ipStatus').className='badge b-wait'; $('ipStatus').textContent='Проверяем…';
+ fetch('https://get.geojs.io/v1/ip/geo.json',{cache:'no-store'}).then(function(r){ if(!r.ok)throw new Error('geo'); return r.json(); }).then(function(g){
+  state.geo=g; if(g.ip)setIp(g.ip); state.geoDone=true; finishIp();
+ }).catch(function(){
+  fetch('https://api.ipify.org?format=json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(x){ if(x.ip)setIp(x.ip); return fetch('https://api.country.is/'+x.ip,{cache:'no-store'}); }).then(function(r){return r.json();}).then(function(c){ state.geo={country_code:c.country,country:c.country}; }).catch(function(){}).then(function(){ state.geoDone=true; finishIp(); }).catch(function(){ state.geo={}; state.geoDone=true; if(!state.ip){ $('ipValue').textContent='не удалось определить'; } finishIp(); });
+ });
+}
+function rtcTest(){
+ if(!window.RTCPeerConnection){ $('rtcStatus').className='badge b-warn'; $('rtcStatus').textContent='WebRTC не поддерживается браузером'; state.rtcDone=true; return; }
+ var ips={}, lines=[];
+ var pc; try{ pc=new RTCPeerConnection({iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun.cloudflare.com:3478'}]}); }catch(e){ $('rtcStatus').className='badge b-warn'; $('rtcStatus').textContent='WebRTC недоступен'; state.rtcDone=true; return; }
+ var finished=false;
+ function complete(){ if(finished)return; finished=true; try{pc.close();}catch(e){}
+  state.rtcDone=true; state.rtc=Object.keys(ips);
+  var st=$('rtcStatus'); $('rtcCands').textContent=lines.join('\n')||'кандидаты не найдены';
+  if(!state.rtc.length){ st.className='badge b-warn'; st.textContent='Не удалось собрать кандидатов WebRTC'; }
+  else { st.className='badge b-ok'; st.textContent='WebRTC-кандидаты получены: '+state.rtc.length; }
+  checkLeak();
+ }
+ pc.onicecandidate=function(ev){ if(!ev.candidate){ complete(); return; } var c=ev.candidate.candidate; var m=c.match(/ (udp|tcp) [^ ]+ ([^ ]+) /); if(!m)return; var ip=m[2]; var typ=(c.match(/ typ ([a-z]+)/)||[])[1]||'?'; if(!ips[ip+':'+c.split(' ')[4]||ip]){ ips[ip]=true; lines.push(typ+' · '+ip); } $('rtcCands').textContent=lines.join('\n'); };
+ try{ pc.createDataChannel('t'); pc.createOffer().then(function(o){return pc.setLocalDescription(o);}).catch(function(){}); setTimeout(complete,4500); }catch(e){ complete(); }
+}
+function isPrivate(ip){ if(!ip)return false; return /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.|127\.|169\.254\.|fc|fd|fe80)/i.test(ip)||/\.local$/i.test(ip); }
+function checkLeak(){
+ if(!state.rtcDone||!state.ip)return;
+ var box=$('leakBox'); var pub=[]; state.rtc.forEach(function(x){ var ip=x.split(' · ').pop(); if(!isPrivate(ip)) pub.push(ip); });
+ if(!state.rtc.length){ box.className='leak'; box.style.display='block'; box.textContent='WebRTC-тест не дал результата: браузер или сеть блокируют STUN. Это не подтверждает утечку, но и не исключает её.'; return; }
+ var leak=pub.filter(function(ip){return ip!==state.ip;});
+ box.style.display='block';
+ if(leak.length){ box.className='leak bad'; box.textContent='Возможна утечка: WebRTC сообщает публичный IP '+leak.join(', ')+', а HTTP-запрос видит '+state.ip+'. Если вы не используете VPN, это нормально; при включённом VPN проверьте настройки клиента.'; }
+ else { box.className='leak ok'; box.textContent='Утечки WebRTC не обнаружено: публичные адреса в кандидатах совпадают с вашим IP ('+state.ip+') либо не раскрываются. Локальные адреса вида 192.168.x.x и .local безопасны.'; }
+}
+function report(){ var l=['IP-Доктор, '+new Date().toLocaleString('ru-RU'),'IP: '+(state.ip||'?'),'Страна/город: '+$('vCountry').textContent+', '+$('vCity').textContent,'Провайдер: '+$('vIsp').textContent,'ASN: '+$('vAsn').textContent,'Часовой пояс: '+binfo.tz,'Языки: '+binfo.lang,'Экран: '+binfo.screen,'Платформа: '+binfo.platform,'WebRTC: '+(state.rtc.join('; ')||'нет кандидатов'),'Утечка: '+($('leakBox').textContent||'не проверено'),'User-Agent: '+binfo.ua]; return l.join('\n'); }
+function fallback(t){ var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); try{document.execCommand('copy');}catch(e){} document.body.removeChild(ta); }
+$('copyReport').addEventListener('click',function(){ var text=report(), b=$('copyReport'); function done(){ var o=b.textContent; b.textContent='Скопировано'; setTimeout(function(){b.textContent=o;},1600); } if(navigator.clipboard&&window.isSecureContext){ navigator.clipboard.writeText(text).then(done,function(){fallback(text);done();}); } else { fallback(text); done(); } });
+$('recheck').addEventListener('click',function(){ state.ip=null; state.geo=null; state.geoDone=false; state.rtc=[]; state.rtcDone=false; $('leakBox').style.display='none'; $('rtcCands').textContent=''; $('rtcStatus').className='badge b-wait'; $('rtcStatus').textContent='Проверяем WebRTC…'; $('ipValue').textContent='загрузка…'; geoFetch(); rtcTest(); });
+geoFetch(); rtcTest();
+})();
+</script>
+</body>
+</html>
