@@ -23,12 +23,16 @@
 
 ## Другие проекты
 
+- [Все проекты](https://staxbern.github.io/tools/): хаб всех инструментов.
+
 - [WG-Мастер](https://staxbern.github.io/wg-master/): генератор конфигов AmneziaWG и WireGuard.
 - [Reality-Мастер](https://staxbern.github.io/reality-master/): генератор конфигов VLESS Reality.
 - [Hysteria2-Мастер](https://staxbern.github.io/hysteria2-master/): генератор конфигов Hysteria2.
 - [DPI-Тест](https://staxbern.github.io/dpi-test/): проверка доступности популярных сервисов.
 - [mt-proxy.world](https://mt-proxy.world/): бесплатные MTProto-прокси для Telegram.
 - [Trust VPN](https://t.me/trust_vpn_robot?start=seo): готовый VPN без настройки.
+- [VPN-Панель](https://staxbern.github.io/vpn-panel/): веб-управление AmneziaWG / WireGuard сервером.
+- [Trust VPN Гид](https://staxbern.github.io/trust-vpn-guide/): статьи о белых списках.
 
 ## Сборка
 
